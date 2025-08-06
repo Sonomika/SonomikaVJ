@@ -1,39 +1,53 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useStore } from '../store/store';
 
 interface TestEffectProps {
   videoTexture?: THREE.VideoTexture;
   color?: string;
   speed?: number;
+  intensity?: number;
+  geometryArgs?: [number, number];
 }
 
 const TestEffect: React.FC<TestEffectProps> = ({
   videoTexture,
   color = '#ff0000',
-  speed = 1.0
+  speed = 2.0,
+  intensity = 0.3,
+  geometryArgs = [2, 2]
 }) => {
   const meshRef = useRef<THREE.Mesh>(null);
+  const materialRef = useRef<THREE.MeshBasicMaterial>(null);
+  const { bpm } = useStore();
 
   useFrame((state) => {
-    if (meshRef.current) {
-      // Simple rotation animation
-      meshRef.current.rotation.z = state.clock.elapsedTime * speed;
-
-      // Pulsing scale animation
-      const scale = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.2;
+    if (materialRef.current && meshRef.current) {
+      // Calculate BPM-based pulse timing
+      const beatsPerSecond = bpm / 60;
+      const beatTime = state.clock.elapsedTime * beatsPerSecond;
+      
+      // Create a pulse that syncs with BPM (quarter notes)
+      const pulse = Math.sin(beatTime * Math.PI * 2) * intensity;
+      const opacity = Math.max(0.2, Math.min(1.0, 0.6 + pulse * 0.4)); // More dramatic pulse
+      const scale = 1 + pulse * 0.3; // Scale pulsing effect
+      
+      materialRef.current.opacity = opacity;
       meshRef.current.scale.setScalar(scale);
     }
   });
 
   return (
-    <mesh ref={meshRef}>
-      <planeGeometry args={[2, 2]} />
+    <mesh ref={meshRef} position={[0, 0, 0.1]}>
+      {/* Small circle geometry for the dot */}
+      <circleGeometry args={[0.1, 32]} />
       <meshBasicMaterial 
+        ref={materialRef}
         color={color}
         transparent
-        opacity={0.3} // Very transparent overlay
-        blending={THREE.AdditiveBlending}
+        opacity={0.5}
+        blending={THREE.NormalBlending}
         depthTest={false}
         depthWrite={false}
       />
@@ -43,10 +57,10 @@ const TestEffect: React.FC<TestEffectProps> = ({
 
 // Add metadata for the effect
 (TestEffect as any).metadata = {
-  name: 'Test Effect',
-  description: 'A simple test effect with rotation and pulsing animation',
+  name: 'BPM Red Dot',
+  description: 'A small red dot that pulses in sync with the BPM',
   category: 'Test',
-  icon: '🧪',
+  icon: '🔴',
   author: 'VJ System',
   version: '1.0.0',
   parameters: [
@@ -54,16 +68,16 @@ const TestEffect: React.FC<TestEffectProps> = ({
       name: 'color',
       type: 'color',
       value: '#ff0000',
-      description: 'Color of the overlay'
+      description: 'Dot color'
     },
     {
-      name: 'speed',
+      name: 'intensity',
       type: 'number',
-      value: 1.0,
+      value: 0.3,
       min: 0.1,
-      max: 5.0,
+      max: 1.0,
       step: 0.1,
-      description: 'Animation speed'
+      description: 'Pulse intensity'
     }
   ]
 };
