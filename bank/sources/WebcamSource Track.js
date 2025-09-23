@@ -1,4 +1,4 @@
-// WebcamSource.js (modified to add optional face tracking via face-api.js)
+// sonomika template
 // Portable external Webcam Source (no imports). Uses globals: window.React, window.THREE, window.r3f
 const React = globalThis.React;
 const THREE = globalThis.THREE;
@@ -10,7 +10,7 @@ export const metadata = {
   description: 'Live webcam feed as a source layer with optional face tracking (face-api.js).',
   category: 'Sources',
   icon: '',
-  author: 'VJ System',
+  author: 'AI',
   version: '1.1.0',
   folder: 'sources',
   isSource: true,
