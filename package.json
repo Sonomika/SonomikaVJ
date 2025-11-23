@@ -108,6 +108,7 @@
       "out/**/*",
       "dist/**/*",
       "package.json",
+      "bank/**/*",
       "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
       "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
       "!**/node_modules/*.d.ts",
@@ -125,12 +126,27 @@
     "asar": true,
     "asarUnpack": [
       "**/ffmpeg-static/**/*",
-      "**/ffprobe-static/**/*"
+      "**/ffprobe-static/**/*",
+      "**/bank/**/*"
     ],
     "extraResources": [
       {
         "from": "public/icons",
         "to": "icons",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "bank",
+        "to": "bank",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "bundled/sets",
+        "to": "sets",
         "filter": [
           "**/*"
         ]
