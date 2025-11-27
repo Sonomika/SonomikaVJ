@@ -1,3 +1,4 @@
+// sonomika template
 const React = globalThis.React;
 const THREE = globalThis.THREE;
 const r3f = globalThis.r3f;
@@ -8,7 +9,7 @@ export const metadata = {
   description: 'Live webcam feed using WebCodecs encoder/decoder pipeline (falls back to VideoTexture if unavailable). Supports speed multiplier and requesting keyframes.',
   category: 'Sources',
   icon: '',
-  author: 'AI',
+  author: 'VJ',
   version: '1.0.0',
   folder: 'sources',
   isSource: true,
@@ -18,7 +19,7 @@ export const metadata = {
     { name: 'fitMode', type: 'select', value: 'cover', description: 'Video Size', options: [
       { value: 'none', label: 'Original' }, { value: 'contain', label: 'Fit' }, { value: 'cover', label: 'Fill' }, { value: 'stretch', label: 'Stretch' }, { value: 'tile', label: 'Tile' }
     ] },
-    { name: 'speed', type: 'range', value: 2, description: 'Playback speed multiplier (how many times non-key frames are decoded)', min: 1, max: 10, step: 1 },
+    { name: 'speed', type: 'number', value: 2, description: 'Playback speed multiplier (how many times non-key frames are decoded)', min: 1, max: 10, step: 1 },
     { name: 'requestKeyframe', type: 'boolean', value: false, description: 'Set to true to request a keyframe on next encode' },
   ],
 };
