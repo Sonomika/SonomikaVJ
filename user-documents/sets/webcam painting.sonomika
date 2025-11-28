@@ -41,7 +41,7 @@
                 "asset": {
                   "type": "effect",
                   "isEffect": true,
-                  "id": "user-c-usersridle-one-drive-documents-backup1_-cursor-sonomikabanksources-webcam-echo-datamosh",
+                  "id": "webcam-echo-datamosh",
                   "name": "Webcam Echo Datamosh",
                   "description": "Live webcam with WebCodecs datamosh repetition + canvas feedback echoes (falls back to VideoTexture). Supports speed multiplier, keyframe request, echo decay, copies, rotation and slight scale per echo.",
                   "category": "Sources",
@@ -52,38 +52,7 @@
                         "name": "deviceId",
                         "type": "select",
                         "value": "",
-                        "description": "Camera device",
-                        "options": [
-                          {
-                            "value": "",
-                            "label": "Default Camera"
-                          },
-                          {
-                            "value": "3a27f05c37b9efcb9409c78484db9480072623f2dd8cdc512117098e0bec5c88",
-                            "label": "OBSBOT Tiny 2 StreamCamera (3564:fef8)"
-                          },
-                          {
-                            "value": "8ae31e5a5c7c00951da64b1080091069fe0993acc2a92c7270e0a74a48dbfb82",
-                            "label": "EƖgato Virtual Camera"
-                          },
-                          {
-                            "value": "844405966e7b813c80368e22bd49aacd685a0157ccf170558a8447310f097bde",
-                            "label": "ASUS FHD webcam (3277:0059)"
-                          },
-                          {
-                            "value": "75df0092707b0326d1c736630d08a4869ad7522b456a9b8b03b88f1528c7c473",
-                            "label": "OBSBOT Virtual Camera"
-                          },
-                          {
-                            "value": "bea1a126f9be65d2dfe6addf5cc53b7d9f933e0248813e93d6f226ff74bacfa6",
-                            "label": "VTubeStudioCam"
-                          },
-                          {
-                            "value": "5d35d923159fe3ff7d88038034f4ee3024fc9802c0eacd747203f0128eea434f",
-                            "label": "OBS Virtual Camera"
-                          }
-                        ],
-                        "lockDefault": true
+                        "description": "Camera device"
                       },
                       {
                         "name": "mirror",
@@ -183,7 +152,7 @@
                 "assetType": "effect",
                 "effects": [
                   {
-                    "id": "user-c-usersridle-one-drive-documents-backup1_-cursor-sonomikabanksources-webcam-echo-datamosh",
+                    "id": "webcam-echo-datamosh",
                     "name": "Webcam Echo Datamosh",
                     "type": "effect",
                     "parameters": [
@@ -191,38 +160,7 @@
                         "name": "deviceId",
                         "type": "select",
                         "value": "",
-                        "description": "Camera device",
-                        "options": [
-                          {
-                            "value": "",
-                            "label": "Default Camera"
-                          },
-                          {
-                            "value": "3a27f05c37b9efcb9409c78484db9480072623f2dd8cdc512117098e0bec5c88",
-                            "label": "OBSBOT Tiny 2 StreamCamera (3564:fef8)"
-                          },
-                          {
-                            "value": "8ae31e5a5c7c00951da64b1080091069fe0993acc2a92c7270e0a74a48dbfb82",
-                            "label": "EƖgato Virtual Camera"
-                          },
-                          {
-                            "value": "844405966e7b813c80368e22bd49aacd685a0157ccf170558a8447310f097bde",
-                            "label": "ASUS FHD webcam (3277:0059)"
-                          },
-                          {
-                            "value": "75df0092707b0326d1c736630d08a4869ad7522b456a9b8b03b88f1528c7c473",
-                            "label": "OBSBOT Virtual Camera"
-                          },
-                          {
-                            "value": "bea1a126f9be65d2dfe6addf5cc53b7d9f933e0248813e93d6f226ff74bacfa6",
-                            "label": "VTubeStudioCam"
-                          },
-                          {
-                            "value": "5d35d923159fe3ff7d88038034f4ee3024fc9802c0eacd747203f0128eea434f",
-                            "label": "OBS Virtual Camera"
-                          }
-                        ],
-                        "lockDefault": true
+                        "description": "Camera device"
                       },
                       {
                         "name": "mirror",
@@ -357,7 +295,7 @@
                 "asset": {
                   "type": "effect",
                   "isEffect": true,
-                  "id": "user-c-usersridle-one-drive-documents-backup1_-cursor-sonomikabankeffects-chromatic-drift-edge-dissolve",
+                  "id": "chromatic-drift-edge-dissolve",
                   "name": "Chromatic Drift & Edge Dissolve",
                   "description": "A feedback-based flowing drift with chromatic separation and edge-aware dissolve creates drifting colour ribbons that break on scene edits.",
                   "category": "Effects",
@@ -449,7 +387,7 @@
                 "assetType": "effect",
                 "effects": [
                   {
-                    "id": "user-c-usersridle-one-drive-documents-backup1_-cursor-sonomikabankeffects-chromatic-drift-edge-dissolve",
+                    "id": "chromatic-drift-edge-dissolve",
                     "name": "Chromatic Drift & Edge Dissolve",
                     "type": "effect",
                     "parameters": [
