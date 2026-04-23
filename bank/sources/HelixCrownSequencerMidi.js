@@ -19,32 +19,22 @@ export const metadata = {
     { name: 'bpmSync', type: 'boolean', value: true },
     { name: 'manualBpm', type: 'number', value: 122, min: 40, max: 220, step: 1 },
     { name: 'evolveLoops', type: 'number', value: 4, min: 0, max: 16, step: 1, description: 'rebuild the sequence every N full revolutions (0 = static)' },
-    { name: 'scaleMode', type: 'number', value: 1, min: 0, max: 3, step: 1, description: '0 minor pentatonic, 1 dorian, 2 lydian, 3 whole tone' },
-    { name: 'rootMidi', type: 'number', value: 48, min: 24, max: 72, step: 1 },
+    { name: 'rootMidi', type: 'number', value: 36, min: 24, max: 72, step: 1, lockDefault: true },
     { name: 'noteLength', type: 'number', value: 0.22, min: 0.03, max: 2.0, step: 0.01 },
     { name: 'twist', type: 'number', value: 0.45, min: -1.5, max: 1.5, step: 0.05, description: 'spiral offset between rings' },
     { name: 'orbColor', type: 'color', value: '#7ce7ff' },
     { name: 'bladeColor', type: 'color', value: '#ff66cc' },
-    { name: 'sendMidi', type: 'boolean', value: true, description: 'send MIDI notes to the selected MIDI output' },
-    { name: 'midiChannel', type: 'number', value: 1, min: 1, max: 16, step: 1 },
+    { name: 'sendMidi', type: 'boolean', value: true, lockDefault: true, description: 'send MIDI notes to the selected MIDI output' },
+    { name: 'midiChannel', type: 'number', value: 1, min: 1, max: 16, step: 1, lockDefault: true },
   ],
 };
-
-const SCALES = [
-  [0, 3, 5, 7, 10],    // minor pentatonic
-  [0, 2, 3, 5, 7, 9, 10], // dorian
-  [0, 2, 4, 6, 7, 9, 11], // lydian
-  [0, 2, 4, 6, 8, 10], // whole tone
-];
 
 const TAU = Math.PI * 2;
 const OWNER_SLOT = '__VJ_HELIX_CROWN_SEQ_OWNER__';
 const OWNER_LEASE_MS = 250;
 
-function midiForLane(lane, rootMidi, scale) {
-  const step = scale[lane % scale.length];
-  const octaveOffset = Math.floor(lane / scale.length) * 12;
-  return Math.round(rootMidi) + step + octaveOffset;
+function midiForLane(lane, rootMidi) {
+  return Math.round(rootMidi) + lane;
 }
 
 function shouldSendMidiEvent(eventKey) {
@@ -105,7 +95,6 @@ export default function HelixCrownSequencerMidiSource({
   bpmSync = true,
   manualBpm = 122,
   evolveLoops = 4,
-  scaleMode = 1,
   rootMidi = 48,
   noteLength = 0.22,
   twist = 0.45,
@@ -120,7 +109,6 @@ export default function HelixCrownSequencerMidiSource({
   const laneCount = Math.max(3, Math.floor(lanes));
   const stepCount = Math.max(6, Math.floor(steps));
   const totalNodes = laneCount * stepCount;
-  const scale = SCALES[Math.max(0, Math.min(SCALES.length - 1, Math.round(scaleMode)))] || SCALES[0];
 
   const worldRef = useRef(null);
   const bladePivotRef = useRef(null);
@@ -247,9 +235,8 @@ export default function HelixCrownSequencerMidiSource({
     const lanePulse = lanePulseRef.current;
     if (!mesh || !pattern || !pulse || !lanePulse) return;
 
-    const bpmRaw = bpmSync
-      ? (Number.isFinite(globalThis && globalThis.VJ_BPM) ? globalThis.VJ_BPM : 120)
-      : manualBpm;
+    const setBpm = (globalThis && Number.isFinite(globalThis.VJ_BPM)) ? Number(globalThis.VJ_BPM) : 120;
+    const bpmRaw = bpmSync ? setBpm : manualBpm;
     const bpm = Math.max(1, bpmRaw);
     const stepsPerSec = Math.max(0.25, stepsPerBeat) * (bpm / 60);
 
@@ -291,7 +278,7 @@ export default function HelixCrownSequencerMidiSource({
           hit.y = y;
           hit.z = Math.sin(stepAngle) * radius;
         }
-        const note = Math.max(0, Math.min(127, midiForLane(lane, rootMidi, scale)));
+        const note = Math.max(0, Math.min(127, midiForLane(lane, rootMidi)));
         const velocity = Math.max(0.35, Math.min(1, 0.72 + (1 - lane / laneCount) * 0.24));
         const durMs = Math.max(10, Math.round(Math.max(0.03, noteLength) * 1000));
         const eventKey = `${loopCountRef.current}:${currentStep}:${lane}`;
